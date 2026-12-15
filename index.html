@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="A simple salary-by-cutoff budget tracker.">
+  <title>My Salary Budget</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">₱</span><div><strong>My Salary Budget</strong><small>Plan each cutoff, one day at a time.</small></div></div>
+    <button id="installBtn" class="install-btn" hidden>Install app</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">YOUR MONEY OVERVIEW</p><h1>Make every salary count.</h1><p class="sub">Track your pay, daily gastos, bills, savings, and personal spending.</p></div>
+      <div class="hero-mark">₱</div>
+    </section>
+
+    <section class="summary-grid" aria-label="Current budget summary">
+      <article class="summary-card dark"><span>Available balance</span><strong id="available">₱0.00</strong><small>After expenses and allocations</small></article>
+      <article class="summary-card"><span>Current cutoff salary</span><strong id="salaryTotal">₱0.00</strong><small>Including carried balance</small></article>
+      <article class="summary-card"><span>Total savings</span><strong id="savingsTotal">₱0.00</strong><small>Saved across all cutoffs</small></article>
+      <article class="summary-card"><span>Spent this cutoff</span><strong id="spentTotal">₱0.00</strong><small>Daily gastos + bills + self</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">SALARY HISTORY</p><h2>Cutoff tracker</h2></div><button class="primary" id="addSalaryBtn">＋ Add salary</button></div>
+      <div class="carry-note"><span class="note-icon">↗</span><span><b>Automatic carry-over</b><br>Your previous cutoff's remaining balance is added to the next salary automatically.</span></div>
+      <div id="cutoffList" class="cutoff-list"></div>
+    </section>
+
+    <section class="two-col">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">RECORD SPENDING</p><h2>Daily gastos</h2></div></div>
+        <form id="expenseForm" class="form-grid">
+          <label>Description<input id="expenseName" required maxlength="70" placeholder="e.g. Lunch, fare, groceries"></label>
+          <label>Amount (₱)<input id="expenseAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+          <label>Date<input id="expenseDate" required type="date"></label>
+          <button class="primary full" type="submit">＋ Add gasto</button>
+        </form>
+        <div id="expenseList" class="record-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">PLAN YOUR MONEY</p><h2>Allocate this cutoff</h2></div></div>
+        <form id="allocationForm" class="form-grid">
+          <label>Category<select id="allocationType"><option value="bill">Bill to pay</option><option value="self">For myself</option><option value="savings">Savings</option></select></label>
+          <label id="allocationNameLabel">Name<input id="allocationName" required maxlength="70" placeholder="e.g. Electricity"></label>
+          <label>Amount (₱)<input id="allocationAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+          <button class="primary full" type="submit">＋ Add allocation</button>
+        </form>
+        <div class="allocation-groups">
+          <div><h3> <span class="dot bill-dot"></span> Bills to pay</h3><div id="billList" class="record-list"></div></div>
+          <div><h3><span class="dot self-dot"></span> For myself</h3><div id="selfList" class="record-list"></div></div>
+          <div><h3><span class="dot save-dot"></span> Savings</h3><div id="savingList" class="record-list"></div></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel savings-panel">
+      <div><p class="eyebrow">GROW IT EVERY CUTOFF</p><h2>Your savings progress</h2><p class="muted">Every savings allocation is added to your running savings total, including amounts saved in earlier cutoffs.</p></div>
+      <div class="savings-number" id="savingsProgress">₱0.00</div>
+    </section>
+
+    <footer><span>Made for your money goals.</span><div><button id="exportBtn" class="text-btn">Export backup</button><button id="resetBtn" class="text-btn danger-text">Reset all data</button></div></footer>
+  </main>
+
+  <dialog id="salaryDialog">
+    <form id="salaryForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">NEW PAYDAY</p><h2>Add salary cutoff</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+      <p class="muted">The remaining balance from your previous cutoff will be included automatically.</p>
+      <label>Cutoff label<input id="salaryLabel" required maxlength="50" placeholder="e.g. December 1–15"></label>
+      <label>Salary amount (₱)<input id="salaryAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+      <label>Pay date<input id="salaryDate" required type="date"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button type="submit" class="primary">Save salary</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

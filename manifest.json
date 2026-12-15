@@ -1,0 +1,14 @@
+{
+  "name": "My Salary Budget",
+  "short_name": "Salary Budget",
+  "description": "Track salary cutoffs, daily spending, bills, personal money, and running savings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#173f35",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
