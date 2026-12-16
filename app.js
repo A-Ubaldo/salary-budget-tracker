@@ -1,4 +1,3 @@
-
 const KEY = "salaryBudgetTracker_v1";
 
 const $ = id => document.getElementById(id);
