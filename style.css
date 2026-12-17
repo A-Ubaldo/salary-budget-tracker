@@ -47,15 +47,12 @@ body {
 }
 
 .brand-icon {
-  height: 42px;
-  width: 42px;
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
   border-radius: 14px;
-  background: var(--green);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-  font-weight: 800;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand strong {
