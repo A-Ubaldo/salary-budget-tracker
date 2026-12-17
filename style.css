@@ -2,16 +2,16 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root {
-  --green: #173f35;
-  --green2: #276451;
-  --mint: #eaf3ed;
-  --cream: #f6f7f2;
-  --ink: #1c2924;
-  --muted: #78847d;
-  --line: #e7ebe6;
+  --green: #6495ED;
+  --green2: #4169A1;
+  --mint: #EAF1FF;
+  --cream: #F5F7FC;
+  --ink: #263750;
+  --muted: #78869B;
+  --line: #E1E8F2;
   --white: #fff;
-  --red: #b84b4b;
-  --shadow: 0 12px 35px #173f350c;
+  --red: #D65B65;
+  --shadow: 0 12px 35px #4169A10c;
 }
 
 * {
@@ -107,7 +107,7 @@ body {
   font-size: 10px;
   letter-spacing: 1.7px;
   font-weight: 800;
-  color: #91ad9d;
+  color: #DCE8FF;
   margin: 0 0 9px;
 }
 
@@ -118,7 +118,7 @@ body {
 
 .sub {
   margin: 0;
-  color: #c7d8ce;
+  color: #E2ECFF;
   font-size: 13px;
 }
 
@@ -130,7 +130,7 @@ body {
   display: grid;
   place-items: center;
   font: 700 58px Manrope;
-  color: #d9e8dd;
+  color: #FFFFFF;
   transform: rotate(-12deg);
   flex: none;
 }
@@ -167,8 +167,8 @@ body {
 }
 
 .summary-card.dark {
-  background: #e6f0e9;
-  border-color: #dce9df;
+  background: #EAF1FF;
+  border-color: #DCE8FA;
 }
 
 .summary-card.dark strong {
@@ -214,7 +214,7 @@ body {
   background: var(--mint);
   border-radius: 12px;
   padding: 12px 14px;
-  color: #466253;
+  color: #4169A1;
   font-size: 12px;
   line-height: 1.55;
   margin-bottom: 15px;
@@ -243,8 +243,8 @@ body {
 }
 
 .cutoff-card.active {
-  border-color: #9bb9a4;
-  background: #fbfdfb;
+  border-color: #9BBBF0;
+  background: #F8FAFF;
 }
 
 .cutoff-title b {
@@ -340,7 +340,7 @@ body {
 .dialog-head + p + label ~ label {
   font-size: 11px;
   font-weight: 700;
-  color: #56645c;
+  color: #566985;
 }
 
 .form-grid input,
@@ -353,10 +353,10 @@ body {
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 11px 10px;
-  background: #fcfdfb;
+  background: #F8FAFF;
   font: 500 12px "DM Sans";
   color: var(--ink);
-  outline-color: #8eae98;
+  outline-color: #6495ED;
 }
 
 .full {
@@ -376,7 +376,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid #f0f2ef;
+  border-bottom: 1px solid #EDF1F7;
   padding: 8px 2px;
   font-size: 12px;
 }
@@ -409,7 +409,7 @@ body {
 
 .delete {
   border: 0;
-  background: #f7eeee;
+  background: #FCEEEF;
   color: var(--red);
   border-radius: 7px;
   width: 25px;
@@ -419,7 +419,7 @@ body {
 
 .empty {
   font-size: 11px;
-  color: #9aa39d;
+  color: #9AA8BC;
   padding: 10px 2px;
 }
 
@@ -443,15 +443,15 @@ body {
 }
 
 .bill-dot {
-  background: #d29a50;
+  background: #D29A50;
 }
 
 .self-dot {
-  background: #7798bc;
+  background: #7798BC;
 }
 
 .save-dot {
-  background: #4b9672;
+  background: #6495ED;
 }
 
 /* SAVINGS PANEL */
@@ -461,7 +461,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  background: #edf4ee;
+  background: #EAF1FF;
 }
 
 .savings-panel .muted {
@@ -513,7 +513,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: #13241dcc;
+  background: #263750cc;
 }
 
 .dialog-head {
@@ -524,7 +524,7 @@ dialog::backdrop {
 
 .close {
   border: 0;
-  background: #f1f4f1;
+  background: #EAF1FF;
   border-radius: 50%;
   width: 32px;
   height: 32px;
@@ -576,7 +576,7 @@ dialog::backdrop {
   bottom: 22px;
   left: 50%;
   transform: translate(-50%, 20px);
-  background: #183e34;
+  background: #4169A1;
   color: white;
   padding: 11px 17px;
   border-radius: 10px;
@@ -590,6 +590,18 @@ dialog::backdrop {
 #toast.show {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* COPYRIGHT */
+
+.copyright {
+  text-align: center;
+  padding: 15px 10px 25px;
+  color: #78869B;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  border-top: 1px solid #E1E8F2;
+  margin-top: 10px;
 }
 
 /* TABLET AND MOBILE */
@@ -685,14 +697,4 @@ dialog::backdrop {
     font-size: 17px;
   }
 
-}
-
-.copyright {
-  text-align: center;
-  padding: 15px 10px 25px;
-  color: #78847d;
-  font-size: 11px;
-  letter-spacing: 0.4px;
-  border-top: 1px solid #e7ebe6;
-  margin-top: 10px;
 }
