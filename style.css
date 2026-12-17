@@ -686,3 +686,13 @@ dialog::backdrop {
   }
 
 }
+
+.copyright {
+  text-align: center;
+  padding: 15px 10px 25px;
+  color: #78847d;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  border-top: 1px solid #e7ebe6;
+  margin-top: 10px;
+}
