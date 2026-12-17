@@ -381,7 +381,7 @@ $("salaryForm").addEventListener("submit", e => {
 
 });
 
-// ADD DAILY GASTO
+// ADD DAILY GASTOS
 $("expenseForm").addEventListener("submit", e => {
 
   e.preventDefault();
@@ -416,7 +416,7 @@ $("expenseForm").addEventListener("submit", e => {
 
   save();
 
-  toast("Gasto added!");
+  toast("Gastos added!");
 
 });
 
